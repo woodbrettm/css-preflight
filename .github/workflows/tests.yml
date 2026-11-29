@@ -38,7 +38,7 @@ jobs:
         shell: bash
 
       - name: "Lint Types"
-        run: pnpm run lint:types
+        run: pnpm run -r lint:types
         shell: bash
 
       - name: "Run Tests"

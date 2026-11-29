@@ -42,15 +42,42 @@
       "types": "./index.d.ts",
       "default": "./styles/preflight.css"
     },
-    "./preflight.css": "./styles/preflight.css",
-    "./preflight-fonts.css": "./styles/preflight-fonts.css",
-    "./font-mono.css": "./styles/font-mono.css",
-    "./font-sans-serif.css": "./styles/font-sans-serif.css",
-    "./font-serif.css": "./styles/font-serif.css",
-    "./mono-elements.css": "./styles/mono-elements.css",
-    "./rem-same-px.css": "./styles/rem-same-px.css",
-    "./smooth-scroll.css": "./styles/smooth-scroll.css",
-    "./text-wrap-balance.css": "./styles/text-wrap-balance.css"
+    "./preflight.css": {
+      "types": "./css.d.ts",
+      "default": "./styles/preflight.css"
+    },
+    "./preflight-fonts.css": {
+      "types": "./css.d.ts",
+      "default": "./styles/preflight-fonts.css"
+    },
+    "./font-mono.css": {
+      "types": "./css.d.ts",
+      "default": "./styles/font-mono.css"
+    },
+    "./font-sans-serif.css": {
+      "types": "./css.d.ts",
+      "default": "./styles/font-sans-serif.css"
+    },
+    "./font-serif.css": {
+      "types": "./css.d.ts",
+      "default": "./styles/font-serif.css"
+    },
+    "./mono-elements.css": {
+      "types": "./css.d.ts",
+      "default": "./styles/mono-elements.css"
+    },
+    "./rem-same-px.css": {
+      "types": "./css.d.ts",
+      "default": "./styles/rem-same-px.css"
+    },
+    "./smooth-scroll.css": {
+      "types": "./css.d.ts",
+      "default": "./styles/smooth-scroll.css"
+    },
+    "./text-wrap-balance.css": {
+      "types": "./css.d.ts",
+      "default": "./styles/text-wrap-balance.css"
+    }
   },
   "files": [
     "LICENSE.md",
@@ -58,6 +85,7 @@
     "styles",
     "package.json",
     "README.md",
-    "index.d.ts"
+    "index.d.ts",
+    "styles.d.ts"
   ]
 }
