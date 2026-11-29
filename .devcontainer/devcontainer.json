@@ -10,7 +10,8 @@
     "vscode": {
       "extensions": [
         "oxc.oxc-vscode",
-        "stylelint.vscode-stylelint"
+        "stylelint.vscode-stylelint",
+        "TypeScriptTeam.native-preview"
       ]
     }
   }
