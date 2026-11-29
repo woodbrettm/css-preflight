@@ -1,5 +1,11 @@
 # css-preflight
 
+## 2.1.1
+
+### Patch Changes
+
+- fdebe2c: Add type declarations to css subpath exports.
+
 ## 2.1.0
 
 ### Minor Changes
