@@ -1,32 +1,41 @@
-# Defines which folders in the repo are
-# part of the workspace
+blockExoticSubdeps: true
+ignoreScripts: true
+linkWorkspacePackages: false
+minimumReleaseAge: 1440 # 24hrs
+minimumReleaseAgeStrict: true
+publishBranch: main
+savePrefix: ''
+saveWorkspaceProtocol: rolling
+strictPeerDependencies: false
+trustPolicy: no-downgrade
+
+allowBuilds:
+  esbuild: true
+
 packages:
   - package
   - playground
 
-# Controls which dependencies are allowed
-# to run post-install scripts
-allowBuilds:
-  esbuild: true
-
-# Relaxes peer dependencies matching
-strictPeerDependencies: false
-
-# Ensures pnpm publish runs on only the main branch
-publishBranch: main
-
-# Ensures exact versions are used when you run pnpm add
-savePrefix: ""
-
-# Only resolve local deps to local files when the
-# workspace: protocol is used
-linkWorkspacePackages: false
-
-# Uses the workspace: protocol without hardcoding
-# the version number
-saveWorkspaceProtocol: rolling
-
-# Wait 24hrs before installing newly
-# published package versions
-minimumReleaseAge: 1440
-minimumReleaseAgeStrict: true
+catalogs:
+  # If updating deps: make sure to update the dependabot.yaml
+  # npm groups: `minor-prod` and `minor-dev`
+  deps-dev:
+    '@changesets/cli': 3.2.0
+    '@commitlint/cli': 21.3.0
+    '@commitlint/config-conventional': 21.3.0
+    '@commitlint/types': 21.3.0
+    '@types/node': 26.6.12
+    '@types/react-dom': 19.3.0
+    '@types/react': 19.3.0
+    '@vitejs/plugin-react': 6.3.0
+    knip: 6.57.0
+    oxfmt: 0.83.0
+    oxlint: 1.98.0
+    react-dom: 19.3.1
+    react: 19.3.1
+    stylelint-config-modern: 2.0.1
+    stylelint-config-standard: 41.1.0
+    stylelint-plugin-use-baseline: 1.5.0
+    stylelint: 18.2.0
+    typescript: 7.1.2
+    vite: 8.3.8

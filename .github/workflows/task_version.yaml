@@ -1,0 +1,47 @@
+# ==============================================================================
+# Task: Version Packages
+# ==============================================================================
+#
+#   Removes the changesets in the .changeset folder,
+#   bumps package versions, edits the changelog,
+#   and opens a pull request to main with the changes.
+#
+#   Permissions:
+#     contents:      write - create version commits
+#     pull-requests: write - open pull request
+#
+#   Note:
+#     Run task_select-mode.yaml before running this task
+#     to double check if the packages are ready to be
+#     versioned.
+#
+# ==============================================================================
+
+name: 'Task: Version Packages'
+
+on: workflow_call
+
+permissions: {}
+
+jobs:
+  version:
+    name: 'Version Packages'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create version commits
+      pull-requests: write # open pull request
+    steps:
+      - name: 'Checkout Repository'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 'Prep Node Env'
+        uses: $/.github/composite-actions/prep-env
+
+      - name: 'Version Packages'
+        uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          pr-title: 'chore(release): version packages'
+          commit-message: 'chore(release): version packages'
+          script: pnpm run changeset:version

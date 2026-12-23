@@ -1,15 +1,17 @@
 {
   "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
   "name": "CSS Preflight",
-  "dockerComposeFile": "./compose.yml",
+  "dockerComposeFile": "./compose.yaml",
   "service": "node",
   "workspaceFolder": "/home/node/css-preflight",
-  "postCreateCommand": "pnpm install --frozen-lockfile",
+  "postCreateCommand": ["bash", "./.devcontainer/main/postcreate.sh"],
   "remoteUser": "node",
   "customizations": {
     "vscode": {
       "extensions": [
+        "GitHub.vscode-github-actions",
         "oxc.oxc-vscode",
+        "redhat.vscode-yaml",
         "stylelint.vscode-stylelint",
         "TypeScriptTeam.native-preview"
       ]

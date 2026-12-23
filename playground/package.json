@@ -1,27 +1,27 @@
 {
   "$schema": "https://json.schemastore.org/package",
-  "name": "playground",
-  "private": true,
+  "name": "@workspace/playground",
   "version": "0.0.0",
-  "type": "module",
+  "private": true,
   "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --build && vite build",
+    "dev": "vite",
+    "lint:types": "tsc --build --noEmit",
+    "preview": "vite preview"
+  },
   "dependencies": {
     "css-preflight": "workspace:*",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react": "catalog:deps-dev",
+    "react-dom": "catalog:deps-dev"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
-    "@types/react-dom": "19.3.0",
-    "@types/react": "19.3.0",
-    "@vitejs/plugin-react": "6.3.0",
-    "typescript": "7.0.2",
-    "vite": "8.3.8"
-  },
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "lint:types": "tsc -b --noEmit"
+    "@types/node": "catalog:deps-dev",
+    "@types/react": "catalog:deps-dev",
+    "@types/react-dom": "catalog:deps-dev",
+    "@vitejs/plugin-react": "catalog:deps-dev",
+    "typescript": "catalog:deps-dev",
+    "vite": "catalog:deps-dev"
   }
 }

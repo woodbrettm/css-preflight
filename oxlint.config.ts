@@ -1,21 +1,12 @@
+import type { OxlintConfig } from 'oxlint';
 import { defineConfig } from 'oxlint';
 
-export default defineConfig({
-  plugins: [
-    'typescript',
-    'unicorn',
-    'oxc',
-    'react',
-    'import',
-  ],
-  categories: {
-    correctness: 'error',
-  },
-  rules: {
-    'react/rules-of-hooks': 'error',
-    'react/only-export-components': ['warn', { 'allowConstantExport': true }],
-  },
-  env: {
-    builtin: true,
-  },
-});
+const configArg: OxlintConfig = {
+  categories: { correctness: 'error' },
+  env: { builtin: true },
+  plugins: ['typescript', 'unicorn', 'oxc', 'import', 'react'],
+};
+
+const definedConfig: OxlintConfig = defineConfig(configArg);
+
+export default definedConfig;

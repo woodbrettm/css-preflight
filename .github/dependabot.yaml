@@ -1,0 +1,74 @@
+# ==============================================================================
+# Key Notes:
+# ==============================================================================
+#
+# 1. The `schedule:` key does not affect security updates. Those are
+#    enabled or disabled in the github UI, and alerts / PRs
+#    happen immediately.
+#
+# 2. Because Dependabot recognizes all dependencies
+#    inside a pnpm catalog as prod dependencies even
+#    if they're actually dev-only (e.g. tsdown, oxlint, etc.),
+#    it uses `commit-message.prefix` for both the `minor-prod` and
+#    `minor-dev` groups, rather than `commit-message.prefix-development`
+#    for the `minor-dev` group.
+#
+# 3. Make sure to keep the npm deps here in sync with `pnpm-workspace.yaml`.
+#
+# 4. No prod dependencies yet for npm, so the `minor-prod`
+#    group is commented out.
+#
+# ==============================================================================
+
+version: 2
+
+updates:
+  # Update pnpm deps
+  - package-ecosystem: npm
+    versioning-strategy: increase
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels: [dependabot]
+    cooldown:
+      default-days: 1
+      semver-major-days: 7
+      semver-minor-days: 3
+      semver-patch-days: 1
+    commit-message:
+      prefix: chore(deps)
+
+      # Unused currently but explicitly
+      # stated to account for unforeseen cases
+      prefix-development: chore(deps)
+    groups:
+      # No prod dependencies yet
+      # minor-prod:
+      #   applies-to: version-updates
+      #   patterns:
+      #     - some-package-a
+      #   update-types: [minor, patch]
+      minor-dev:
+        applies-to: version-updates
+        patterns: ['*']
+        # exclude-patterns:
+        #   - some-package-a
+        update-types: [minor, patch]
+
+  # Update github actions versions
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels: [dependabot]
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: ci(deps)
+    groups:
+      minor:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]

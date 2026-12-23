@@ -1,0 +1,10 @@
+# 2026-12-22 No yaml schema available yet for intellisense
+
+name: CodeQL Config
+
+paths-ignore:
+  - '**/dist/**'
+  - '**/build/**'
+  - '**/node_modules/**'
+  - '**/.pnpm-store/**'
+  - '**/coverage/**'

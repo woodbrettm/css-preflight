@@ -1,6 +1,8 @@
 {
   "recommendations": [
+    "GitHub.vscode-github-actions",
     "oxc.oxc-vscode",
+    "redhat.vscode-yaml",
     "stylelint.vscode-stylelint",
     "TypeScriptTeam.native-preview"
   ]

@@ -1,0 +1,32 @@
+# ==============================================================================
+# CI: Pull Request Linting & Tests
+# ==============================================================================
+#
+#   Runs all required codebase lint checks and test runners
+#   for pull requests opened to the main branch.
+#
+#   Permissions:
+#     contents: read - checking out repo
+#
+# ==============================================================================
+
+name: 'CI: PR Main Checks'
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+concurrency:
+  group: '${{ github.workflow }}-${{ github.event.pull_request.number }}'
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  tests:
+    name: 'Linting & Tests'
+    if: ${{ github.event.pull_request.draft == false }}
+    permissions:
+      contents: read # checking out repo
+    uses: './.github/workflows/task_tests.yaml'

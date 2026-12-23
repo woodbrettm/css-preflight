@@ -1,0 +1,56 @@
+# ==============================================================================
+# Task: Pack Packages
+# ==============================================================================
+#
+#   Packs npm packages based on what's
+#   listed in the publish-plan-artifact-id input
+#
+#   Permissions:
+#     contents: read - checking out repo
+#
+#   Inputs:
+#     publish-plan-artifact-id
+#
+#   Outputs:
+#     pack-dir-artifact-id
+#
+# ==============================================================================
+
+name: 'Task: Pack Packages'
+
+on:
+  workflow_call:
+    inputs:
+      publish-plan-artifact-id:
+        description: 'Id of a changesets plan from select-mode'
+        type: string
+        required: true
+    outputs:
+      pack-dir-artifact-id:
+        description: 'Id of the changesets artifact containing the packed packages'
+        value: '${{ jobs.pack.outputs.pack-dir-artifact-id }}'
+
+permissions: {}
+
+jobs:
+  pack:
+    name: 'Prep Package'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # checking out repo
+    outputs:
+      pack-dir-artifact-id: '${{ steps.pack-step.outputs.pack-dir-artifact-id }}'
+    steps:
+      - name: 'Checkout Repository'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 'Prep Node Env'
+        uses: $/.github/composite-actions/prep-env
+
+      - name: 'Pack NPM Packages'
+        id: pack-step
+        uses: changesets/action/pack@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          publish-plan-artifact-id: '${{ inputs.publish-plan-artifact-id }}'

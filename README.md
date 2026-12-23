@@ -44,11 +44,7 @@ yarn add css-preflight
 **`🏗️ Quick Setup:`** For the TL;DR version, add these imports to the layout or main app file. This matches closest to the Tailwind preflight, in accordance with the 🪵 [Basic Setup](#basic-setup) guide:
 
 ```javascript
-// main preflight
-// alias: import 'css-preflight'
 import 'css-preflight/preflight.css';
-
-// Tailwind-specific fonts
 import 'css-preflight/preflight-fonts.css';
 ```
 
@@ -96,7 +92,9 @@ import 'css-preflight/preflight.css';
 // main preflight
 // alias: import 'css-preflight'
 import 'css-preflight/preflight.css';
+```
 
+```javascript
 // contains the font-family defaults for the root html
 // and also mono elements like code, pre, etc.
 import 'css-preflight/preflight-fonts.css';
@@ -110,14 +108,18 @@ import 'css-preflight/preflight-fonts.css';
 // main preflight
 // alias: import 'css-preflight'
 import 'css-preflight/preflight.css';
+```
 
+```javascript
 // Choose ONE of these which set the default
 // font on the root html element. Skip
 // if defining a custom default font stack.
 import 'css-preflight/font-sans-serif.css';
 import 'css-preflight/font-serif.css';
 import 'css-preflight/font-mono.css';
+```
 
+```javascript
 // Sets default fonts for html elements
 // (e.g. <code>, <kbd>, <samp>, <pre>) that use
 // monospace text by default. Skip if defining
@@ -132,10 +134,8 @@ import 'css-preflight/mono-elements.css';
 ❄️ The only import in this setup is the base preflight. Best if wanting to benefit from Tailwind's preflight CSS but prefer to define a completely custom default font stack. Don't forget to define default mono fonts for the `<code>`, `<kbd>`, `<samp>`, and `<pre>` HTML elements.
 
 ```javascript
-// Bare import
-import 'css-preflight';
-
-// Named import
+// main preflight
+// alias: import 'css-preflight'
 import 'css-preflight/preflight.css';
 ```
 
@@ -173,4 +173,4 @@ import 'css-preflight/text-wrap-balance.css';
 
 ## License
 
-The repo falls under MIT licensing, contained in the `LICENSE.md` file. Usage of the `preflight.css` and `preflight-fonts.css` files are also subject to Tailwind's licensing (MIT), which is included in the repo for reference in the `LICENSE_TAILWIND.md` file.
+The repo falls under MIT licensing, contained in the `LICENSE` file. Usage of the `preflight.css` and `preflight-fonts.css` files are also subject to Tailwind's licensing (MIT), which is included in the repo for reference in the `LICENSE_TAILWIND` file.
