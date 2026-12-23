@@ -30,14 +30,14 @@ jobs:
     name: 'Linting & Tests'
     permissions:
       contents: read # checking out repo
-    uses: ./.github/workflows/task_tests.yaml
+    uses: $/.github/workflows/task_tests.yaml
 
   select-mode:
     name: 'Changesets Mode'
     needs: ['tests']
     permissions:
       contents: 'read' # checking out repo
-    uses: ./.github/workflows/task_select-mode.yaml
+    uses: $/.github/workflows/task_select-mode.yaml
 
   pack:
     name: 'Pack Packages'
@@ -45,7 +45,7 @@ jobs:
     if: "${{ needs.select-mode.outputs.mode == 'publish' }}"
     permissions:
       contents: read # checking out repo
-    uses: ./.github/workflows/task_pack.yaml
+    uses: $/.github/workflows/task_pack.yaml
     with:
       publish-plan-artifact-id: '${{ needs.select-mode.outputs.publish-plan-artifact-id }}'
 
@@ -55,6 +55,6 @@ jobs:
     permissions:
       contents: write # releases and tags
       id-token: write # npm trusted publishing
-    uses: ./.github/workflows/task_publish.yaml
+    uses: $/.github/workflows/task_publish.yaml
     with:
       pack-dir-artifact-id: '${{ needs.pack.outputs.pack-dir-artifact-id }}'

@@ -53,6 +53,6 @@ jobs:
     needs: [demo-publish-plan]
     permissions:
       contents: read # checking out repo
-    uses: ./.github/workflows/task_pack.yaml
+    uses: $/.github/workflows/task_pack.yaml
     with:
       publish-plan-artifact-id: '${{ needs.demo-publish-plan.outputs.artifact-id }}'
