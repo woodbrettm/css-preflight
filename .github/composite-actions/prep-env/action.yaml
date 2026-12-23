@@ -1,0 +1,36 @@
+name: 'Prep Node Env'
+description: 'Installs node, pnpm, and project dependencies'
+
+inputs:
+  cache:
+    description: 'Enable pnpm dependency caching'
+    required: false
+    # For security reasons, avoid setting true for
+    # workflows or jobs with write permissions.
+    default: false
+  node-version:
+    description: 'Node.js version to set up'
+    type: string
+    required: false
+    default: '26'
+
+runs:
+  using: composite
+  steps:
+    - name: 'Install Node & PNPM'
+      uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      with:
+        node-version-file: false
+        runtime: 'node@${{ inputs.node-version }}'
+        cache: '${{ inputs.cache }}'
+        install: false
+        # no need to specify pnpm version as it
+        # uses the package.json packageManager field
+
+    - name: 'Install Dependencies'
+      run: pnpm install --frozen-lockfile
+      shell: bash
+
+    - name: 'Copy Readme Files To Package'
+      run: pnpm run meta:copy
+      shell: bash

@@ -2,23 +2,7 @@
   "$schema": "https://json.schemastore.org/package",
   "name": "css-preflight",
   "version": "2.1.1",
-  "type": "module",
-  "license": "MIT",
   "description": "CSS browser reset based on Tailwind's preflight, with optional enhancements.",
-  "author": {
-    "name": "Brett Wood",
-    "url": "https://github.com/woodbrettm"
-  },
-  "bugs": "https://github.com/woodbrettm/css-preflight/issues",
-  "homepage": "https://github.com/woodbrettm/css-preflight",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/woodbrettm/css-preflight",
-    "directory": "package"
-  },
-  "publishConfig": {
-    "provenance": true
-  },
   "keywords": [
     "base-styles",
     "browser-reset",
@@ -37,6 +21,28 @@
     "tailwindcss",
     "vanilla-css"
   ],
+  "homepage": "https://github.com/woodbrettm/css-preflight",
+  "bugs": "https://github.com/woodbrettm/css-preflight/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Brett Wood",
+    "url": "https://github.com/woodbrettm"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/woodbrettm/css-preflight.git",
+    "directory": "package"
+  },
+  "files": [
+    "index.d.ts",
+    "LICENSE_TAILWIND",
+    "LICENSE",
+    "package.json",
+    "README.md",
+    "styles.d.ts",
+    "styles"
+  ],
+  "type": "module",
   "exports": {
     ".": {
       "types": "./index.d.ts",
@@ -79,13 +85,14 @@
       "default": "./styles/text-wrap-balance.css"
     }
   },
-  "files": [
-    "LICENSE.md",
-    "LICENSE_TAILWIND.md",
-    "styles",
-    "package.json",
-    "README.md",
-    "index.d.ts",
-    "styles.d.ts"
-  ]
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "lint:types": "tsc --build --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "catalog:deps-dev"
+  }
 }

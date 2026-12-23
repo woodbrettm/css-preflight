@@ -4,15 +4,38 @@
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "oxc.fmt.configPath": "./oxfmt.config.ts",
   "editor.defaultFormatter": "oxc.oxc-vscode",
-  "editor.formatOnSave": false,
+  "editor.formatOnSave": true,
   "editor.formatOnSaveMode": "file",
-  "[markdown]": {
-    "editor.formatOnSave": true
-  },
-  "[typescript]": {
-    "editor.defaultFormatter": "TypeScriptTeam.native-preview"
+  "[css]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[javascript]": {
-    "editor.defaultFormatter": "TypeScriptTeam.native-preview"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[toml]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "yaml.schemas": {
+    "https://www.schemastore.org/pnpm-workspace.json": "pnpm-workspace.yaml",
+    "https://www.schemastore.org/dependabot-2.0.json": ".github/dependabot.yaml",
+    "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json": [
+      ".devcontainer/*compose*.y*ml",
+      "**/*compose*.y*ml"
+    ]
   }
 }

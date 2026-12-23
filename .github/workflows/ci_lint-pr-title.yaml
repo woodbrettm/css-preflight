@@ -1,0 +1,49 @@
+# ==============================================================================
+# CI: Lint Pull Request Title
+# ==============================================================================
+#
+#   Lints the pull request title to conform
+#   with conventional commits, as defined in
+#   commitlint.config.ts
+#
+#   Permissions:
+#     contents: read - checking out repo
+#
+# ==============================================================================
+
+name: 'CI: Lint PR Title'
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+concurrency:
+  group: '${{ github.workflow }}-${{ github.event.pull_request.number }}'
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  lint-pr-title:
+    name: 'Lint PR Title'
+    runs-on: ubuntu-latest
+    if: ${{ github.event.pull_request.draft == false }}
+    permissions:
+      contents: read # checking out repo
+    steps:
+      - name: 'Checkout Repository'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 'Prep Node Env'
+        uses: $/.github/composite-actions/prep-env
+
+      - name: 'Lint PR Title'
+        shell: bash
+        env:
+          PR_TITLE: '${{ github.event.pull_request.title }}'
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$PR_TITLE" | pnpm run lint:commit

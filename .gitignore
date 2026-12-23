@@ -36,5 +36,10 @@ yarn-debug.log*
 yarn-error.log*
 
 # Ignoring md Files Copied From Root to Package
-package/*.md
-!package/CHANGELOG.md
+package/LICENSE
+package/LICENSE_TAILWIND
+package/README.md
+
+# Devcontainer user-specific configs
+.devcontainer/custom/*
+!.devcontainer/custom/.gitkeep

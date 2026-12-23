@@ -1,36 +1,39 @@
 {
   "$schema": "https://json.schemastore.org/package",
-  "name": "workspace-root",
-  "private": true,
+  "name": "@workspace/root",
   "version": "0.0.0",
-  "type": "module",
+  "private": true,
   "license": "MIT",
-  "packageManager": "pnpm@12.21.0",
-  "engines": {
-    "node": ">=26.0.0"
-  },
-  "devDependencies": {
-    "@changesets/cli": "3.0.3",
-    "@types/node": "26.6.6",
-    "consola": "3.4.2",
-    "oxlint": "1.94.0",
-    "oxfmt": "0.79.0",
-    "stylelint-config-modern": "2.0.1",
-    "stylelint-config-standard": "41.0.0",
-    "stylelint": "18.0.0",
-    "type-fest": "6.0.1",
-    "typescript": "7.0.2"
-  },
+  "type": "module",
   "scripts": {
     "changeset:add": "changeset",
     "changeset:version": "changeset version",
+    "format": "oxfmt",
     "lint:css": "stylelint \"./package/**/*.css\"",
+    "lint:commit": "commitlint --verbose",
+    "lint:commit:last": "commitlint --verbose --last",
     "lint:formatting": "oxfmt --check",
     "lint:js": "oxlint",
-    "lint:types": "tsc --noEmit",
-    "meta:copy": "node scripts/meta.copy.ts",
-    "meta:del": "node scripts/meta.del.ts",
-    "tests": "node --test 'tests/**/*.test.ts'",
-    "format": "oxfmt"
-  }
+    "lint:types:all": "pnpm run lint:types && pnpm -r --if-present run lint:types",
+    "lint:types": "tsc --build --noEmit",
+    "lint:unused": "knip",
+    "meta:copy": "bash \"./scripts/metafiles.sh\" copy",
+    "meta:del": "bash \"./scripts/metafiles.sh\" delete"
+  },
+  "devDependencies": {
+    "@changesets/cli": "catalog:deps-dev",
+    "@commitlint/cli": "catalog:deps-dev",
+    "@commitlint/config-conventional": "catalog:deps-dev",
+    "@commitlint/types": "catalog:deps-dev",
+    "@types/node": "catalog:deps-dev",
+    "knip": "catalog:deps-dev",
+    "oxfmt": "catalog:deps-dev",
+    "oxlint": "catalog:deps-dev",
+    "stylelint": "catalog:deps-dev",
+    "stylelint-config-modern": "catalog:deps-dev",
+    "stylelint-config-standard": "catalog:deps-dev",
+    "stylelint-plugin-use-baseline": "catalog:deps-dev",
+    "typescript": "catalog:deps-dev"
+  },
+  "packageManager": "pnpm@12.30.1"
 }

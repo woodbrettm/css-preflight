@@ -1,0 +1,72 @@
+# ==============================================================================
+# CI: CodeQL
+# ==============================================================================
+#
+#   Runs CodeQL on the repo, using .github/codeql/codeql-config.yaml
+#   Analyzing github actions files only for now.
+#
+#   Permissions:
+#     contents: read - checking out repo
+#     security-events: write - uploading CodeQL SARIF results
+#
+#   Note:
+#     This action does not fail if CodeQL finds issues.
+#     PRs are configured to be blocked from merging if it finds
+#     issues with a high enough severity, however runs on pushes to main
+#     are more informative. Running on main is required for CodeQL
+#     to use as a baseline.
+#
+# ==============================================================================
+
+name: 'CI: CodeQL'
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - '**/*.{ts,tsx,js,jsx}'
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - '**/*.{ts,tsx,js,jsx}'
+  schedule:
+    # 1st of every month at 17:23 UTC
+    - cron: '23 17 1 * *'
+
+concurrency:
+  group: '${{ github.workflow }}-${{ github.ref }}'
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+  codeql:
+    name: 'CodeQL (${{ matrix.language }})'
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.draft == false }}
+    permissions:
+      contents: read # checking out repo
+      security-events: write # uploading CodeQL SARIF results
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript]
+    steps:
+      - name: 'Checkout Repository'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 'CodeQL Setup'
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: '${{ matrix.language }}'
+          config-file: ./.github/codeql/codeql-config.yaml
+
+      - name: 'CodeQL Scan'
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: '/language:${{ matrix.language }}'

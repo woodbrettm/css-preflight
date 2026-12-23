@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "plan": [
+    [
+      {
+        "kind": "publish",
+        "name": "css-preflight",
+        "version": "0.0.0",
+        "access": "public",
+        "tag": "latest"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+# ==============================================================================
+# Task: Publish NPM Packages
+# ==============================================================================
+#
+#   Publishes packages to npm based on what's
+#   listed in the pack-dir-artifact-id input
+#
+#   Permissions:
+#     contents: write - tags and github releases
+#     id-token: write - npm trusted publishing
+#
+#   Inputs:
+#      pack-dir-artifact-id
+#
+#   Note:
+#     This action assumes package versions have already been bumped
+#     and are ready to pack and publish. Otherwise, run
+#     task_select-mode.yaml before this task and check if needed.
+#
+#     Additionally, make sure to run task_tests.yaml before
+#     publishing packages.
+#
+# ==============================================================================
+
+name: 'Task: Publish Packages'
+
+on:
+  workflow_call:
+    inputs:
+      pack-dir-artifact-id:
+        description: 'Id of the changesets artifact containing the packed packages'
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  publish:
+    name: 'Publish to NPM'
+    runs-on: ubuntu-latest
+    environment: npm-registry
+    permissions:
+      contents: write # tags and github releases
+      id-token: write # npm trusted publishing
+    steps:
+      - name: 'Checkout Repository'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 'Prep Node Env'
+        uses: $/.github/composite-actions/prep-env
+
+      - name: 'Publish Package'
+        uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          create-github-releases: true
+          push-git-tags: true
+          pack-dir-artifact-id: '${{ inputs.pack-dir-artifact-id }}'
+          # note that if passing script: as an input here,
+          # the changesets action will ignore the pack-dir-artifact-id
+          # and run that script directly on the checked-out
+          # code in this step. Which completely bypasses what
+          # was outputted from the pack job.

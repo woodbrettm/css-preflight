@@ -1,0 +1,52 @@
+# ==============================================================================
+# Task: Select Changesets Mode
+# ==============================================================================
+#
+#   Analyzes the repo and determines whether package
+#   versions need to be bumped or if they need to
+#   be published to npm.
+#
+#   Permissions:
+#     contents: read - checking out repo
+#
+#   Outputs:
+#     mode
+#     publish-plan-artifact-id
+#
+# ==============================================================================
+
+name: 'Task: Changesets Mode'
+
+on:
+  workflow_call:
+    outputs:
+      mode:
+        description: 'Changesets mode (version, publish, or none)'
+        value: '${{ jobs.select-mode.outputs.mode }}'
+      publish-plan-artifact-id:
+        description: 'Id of the artifact containing the changeset publish plan'
+        value: '${{ jobs.select-mode.outputs.publish-plan-artifact-id }}'
+
+permissions: {}
+
+jobs:
+  select-mode:
+    name: 'Changesets Mode'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # checking out repo
+    outputs:
+      mode: '${{ steps.select-mode.outputs.mode }}'
+      publish-plan-artifact-id: '${{ steps.select-mode.outputs.publish-plan-artifact-id }}'
+    steps:
+      - name: 'Checkout Repository'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 'Prep Node Env'
+        uses: $/.github/composite-actions/prep-env
+
+      - name: 'Select Mode'
+        id: select-mode
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0

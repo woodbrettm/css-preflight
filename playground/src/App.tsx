@@ -1,9 +1,9 @@
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import 'css-preflight/preflight.css';
 import 'css-preflight/mono-elements.css';
 import 'css-preflight/font-sans-serif.css';
-
 import './styles.css';
 
 /*
@@ -15,7 +15,7 @@ import './styles.css';
   used instead of css for horizontal lines.
 */
 
-export default function App() {
+export default function App(): ReactNode {
   const [count, setCount] = useState(0);
   return (
     <>
@@ -28,8 +28,8 @@ export default function App() {
       <h6>Heading 6</h6>
       <hr />
       <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam
-        saepe distinctio <code>doloribus obcaecati reiciendis</code>, recusandae
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam saepe
+        distinctio <code>doloribus obcaecati reiciendis</code>, recusandae
         repudiandae placeat, quam incidunt officiis.
       </p>
       <hr />

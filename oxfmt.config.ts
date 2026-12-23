@@ -1,17 +1,24 @@
+import type { OxfmtConfig } from 'oxfmt';
 import { defineConfig } from 'oxfmt';
 
-export default defineConfig({
+const configArg: OxfmtConfig = {
+  arrowParens: 'always',
+  bracketSpacing: true,
   embeddedLanguageFormatting: 'auto',
   endOfLine: 'lf',
+  ignorePatterns: ['pnpm-lock.yaml'],
   insertFinalNewline: true,
-  printWidth: 90,
+  jsdoc: true,
+  printWidth: 80,
+  semi: true,
   singleQuote: true,
+  sortImports: true,
+  sortPackageJson: true,
   tabWidth: 2,
   trailingComma: 'all',
   useTabs: false,
-  ignorePatterns: [
-    '*',
-    '!**/',
-    '!README.md',
-  ],
-});
+};
+
+const configDefined: OxfmtConfig = defineConfig(configArg);
+
+export default configDefined;

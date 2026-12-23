@@ -11,15 +11,16 @@
 ### Minor Changes
 
 - 7930eb3: Add `preflight-fonts.css` export and some small css tweaks.
-  
+
   In previous versions of css preflight, all fonts were stripped from the Tailwind preflight: `preflight.css`, and there was no way to reintroduce them back into the preflight.
-  
+
   This is now possible with the `preflight-fonts.css` export. As a result, there's now a faster way to get started. Combined, these two imports cover all major aspects of the original Tailwind preflight.
-  
+
   ```javascript
   import 'css-preflight/preflight.css';
   import 'css-preflight/preflight-fonts.css';
   ```
+
 - 594dbe3: Update preflight.css with newer tailwind preflight.css file changes.
   Release: https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.5
 
@@ -55,11 +56,10 @@ Add the `.css` extension to any named imports.
 
 ```javascript
 // Bare import stays the same
-import "css-preflight";
-
+import 'css-preflight';
 // Named imports need .css extension now
-import "css-preflight/preflight.css";
-import "css-preflight/rem-same-px.css";
+import 'css-preflight/preflight.css';
+import 'css-preflight/rem-same-px.css';
 // etc
 ```
 
@@ -70,7 +70,7 @@ For most, the only needed changed would be adding the following import, which se
 font stack for html elements using mono fonts.
 
 ```javascript
-import "css-preflight/mono-elements.css";
+import 'css-preflight/mono-elements.css';
 ```
 
 #### Enhancements Export Deleted
@@ -78,13 +78,13 @@ import "css-preflight/mono-elements.css";
 The following option has been deleted:
 
 ```javascript
-import "css-preflight/enhancements";
+import 'css-preflight/enhancements';
 ```
 
 And replaced with:
 
 ```javascript
-import "css-preflight/text-wrap-balance.css";
+import 'css-preflight/text-wrap-balance.css';
 ```
 
 The enhancements file only had a text-wrap balance rule in it, and was removed in favor of
@@ -141,8 +141,8 @@ original Tailwind preflight. This may have implications for any auto prefix tool
   Possible imports are now as follows:
 
   ```javascript
-  import "css-preflight"; // styles/preflight.css
-  import "css-preflight/preflight"; // ALIAS: styles/preflight.css
-  import "css-preflight/enhancements"; // styles/enhancements.css
-  import "css-preflight/rem-same-px"; // styles/rem-same-px
+  import 'css-preflight'; // styles/preflight.css
+  import 'css-preflight/preflight'; // ALIAS: styles/preflight.css
+  import 'css-preflight/enhancements'; // styles/enhancements.css
+  import 'css-preflight/rem-same-px'; // styles/rem-same-px
   ```
