@@ -26,14 +26,14 @@ jobs:
     name: 'Linting & Tests'
     permissions:
       contents: read # checking out repo
-    uses: ./.github/workflows/task_tests.yaml
+    uses: $/.github/workflows/task_tests.yaml
 
   select-mode:
     name: 'Changesets Mode'
     needs: ['tests']
     permissions:
       contents: 'read' # checking out repo
-    uses: ./.github/workflows/task_select-mode.yaml
+    uses: $/.github/workflows/task_select-mode.yaml
 
   version:
     name: 'Version Packages'
@@ -42,4 +42,4 @@ jobs:
     permissions:
       contents: write # commits
       pull-requests: write # open pull request
-    uses: ./.github/workflows/task_version.yaml
+    uses: $/.github/workflows/task_version.yaml
