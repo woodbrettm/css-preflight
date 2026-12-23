@@ -1,5 +1,11 @@
 # css-preflight
 
+## 2.1.3
+
+### Patch Changes
+
+- 15e00d9: Remove unnecessary quotes on font families.
+
 ## 2.1.2
 
 ### Patch Changes
