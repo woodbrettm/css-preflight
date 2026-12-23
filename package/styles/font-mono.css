@@ -1,3 +1,11 @@
+/*
+  Font list is built using a combination of Tailwind's mono settings and:
+  https://qwtel.com/posts/software/the-monospaced-system-ui-css-font-stack/
+
+  Use of system-ui has been removed.
+  https://infinnie.github.io/blog/2017/systemui.html
+*/
+
 html,
 :root,
 :host {
