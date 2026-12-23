@@ -1,5 +1,11 @@
 # css-preflight
 
+## 2.1.2
+
+### Patch Changes
+
+- 5a266f6: Fix incorrect exports types
+
 ## 2.1.1
 
 ### Patch Changes
