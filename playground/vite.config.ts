@@ -1,7 +1,7 @@
 import process from 'node:process';
 
 import react from '@vitejs/plugin-react';
-import { defineConfig, type UserConfig } from 'vite';
+import type { UserConfig } from 'vite';
 
 /*
   host: true is set via VITE_HOST=true in the devcontainer
@@ -30,7 +30,7 @@ const VITE_HOST: string | boolean | undefined = parseViteHost(
   process.env['VITE_HOST'],
 );
 
-const configArg: UserConfig = {
+const config: UserConfig = {
   plugins: [react()],
   tsconfig: 'tsconfig.app.json',
   server: {
@@ -45,6 +45,4 @@ const configArg: UserConfig = {
   },
 };
 
-const configDefined: UserConfig = defineConfig(configArg);
-
-export default configDefined;
+export default config;

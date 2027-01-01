@@ -1,7 +1,6 @@
 import type { OxfmtConfig } from 'oxfmt';
-import { defineConfig } from 'oxfmt';
 
-const configArg: OxfmtConfig = {
+const config: OxfmtConfig = {
   arrowParens: 'always',
   bracketSpacing: true,
   embeddedLanguageFormatting: 'auto',
@@ -19,6 +18,4 @@ const configArg: OxfmtConfig = {
   useTabs: false,
 };
 
-const configDefined: OxfmtConfig = defineConfig(configArg);
-
-export default configDefined;
+export default config;
