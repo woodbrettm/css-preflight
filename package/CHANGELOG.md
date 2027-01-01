@@ -1,5 +1,11 @@
 # css-preflight
 
+## 2.1.4
+
+### Patch Changes
+
+- d0e1c39: Narrow styles.d.ts to module-specific exports to avoid polluting global *.css scope
+
 ## 2.1.3
 
 ### Patch Changes
